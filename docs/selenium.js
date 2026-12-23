@@ -243,21 +243,15 @@ async function applyLayout(name) {
   setLayout(result.keymap);
 }
 
-const applyFlavor = () => {
+const applyConfig = () => {
   const hrm = document.getElementById("option-hrm").checked;
   const vim = document.getElementById("option-vim").checked;
   setConfig(hrm, vim);
-}
-
-const applyConfig = () => {
-  const data = Object.fromEntries(new FormData(cfg));
-  applyLayout(data.layout.toLowerCase());
-  applyFlavor();
 };
 
 cfg.addEventListener("change", applyConfig);
 applyConfig();
-applyFlavor();
+// applyLayout("us");
 
 setGeometry();
 drawKeys();
